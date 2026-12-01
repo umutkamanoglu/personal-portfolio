@@ -1,0 +1,94 @@
+.portfolio-shell[data-ready="false"] .site-content {
+  visibility: hidden;
+}
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  color: #f2f0eb;
+}
+.boot-logo {
+  width: 88px;
+  height: 88px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.boot-logo path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: logo-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.boot-name {
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  margin-top: 24px;
+}
+.boot-track {
+  width: 96px;
+  height: 1px;
+  background: #303030;
+  overflow: hidden;
+  margin-top: 32px;
+}
+.boot-track i {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: #b5a18a;
+  animation: loading-line 1.6s ease-in-out infinite;
+}
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes loading-line {
+  from {
+    transform: translateX(-48px);
+  }
+  to {
+    transform: translateX(96px);
+  }
+}
+.preview-pending {
+  width: 100%;
+  height: 100%;
+}
+.preview-skeleton {
+  height: 100%;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  background: #151515;
+}
+.preview-skeleton span {
+  display: block;
+  height: 12px;
+  background: #242424;
+  width: 60%;
+  border-radius: 10px;
+}
+.preview-skeleton span:first-child {
+  width: 80%;
+  height: 140px;
+}
+.preview-skeleton span:last-child {
+  width: 40%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-logo path {
+    stroke-dashoffset: 0;
+  }
+  .boot-track i {
+    transform: translateX(24px);
+  }
+}

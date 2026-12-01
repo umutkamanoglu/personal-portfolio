@@ -1,0 +1,797 @@
+.preview {
+  min-height: min-content;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.45;
+  padding: 10%;
+  user-select: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .atlas-window,
+  .forma-window,
+  .orbit-window {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover .atlas-window {
+    transform: translateY(1%) scale(1.015);
+  }
+  .project:hover .forma-window,
+  .project:hover .orbit-window {
+    transform: translateY(-4px);
+  }
+}
+.preview-atlas {
+  min-height: 480px;
+  aspect-ratio: 2.08;
+  background: #232522;
+  padding: 6% 8%;
+}
+.atlas-window {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 19% 1fr;
+  background: #f7f8f5;
+  color: #22282a;
+  box-shadow: 0 30px 80px #0005;
+  border: 1px solid #ffffff40;
+  border-radius: 7px;
+  overflow: hidden;
+  transform: none;
+  font-size: 12px;
+}
+.atlas-sidebar {
+  background: #eeefeb;
+  border-right: 1px solid #dfe1db;
+  padding: 24px 16px;
+  position: relative;
+}
+.app-brand {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -2px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.app-brand > span {
+  font-size: 17px;
+  letter-spacing: -0.6px;
+}
+.workspace-name {
+  margin-top: 32px;
+  font-size: 9px;
+  display: flex;
+  justify-content: space-between;
+}
+.app-nav {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: #6b706b;
+}
+.app-nav > span {
+  padding: 7px;
+  border-radius: 4px;
+}
+.app-nav .selected {
+  background: #dfe2da;
+  color: #283129;
+}
+.sidebar-bottom {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+.sidebar-bottom > span:last-child {
+  margin-left: auto;
+}
+.avatar,
+.tiny-avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9ddd3;
+  font-size: 8px;
+  width: 24px;
+  height: 24px;
+  color: #505c4f;
+  font-style: normal;
+}
+.atlas-main {
+  padding: 20px 24px 24px;
+}
+.app-topline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #7b8279;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e6e7e2;
+}
+.app-topline > span {
+  font-size: 8px;
+  border: 1px solid #dfe1d8;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.app-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+.app-heading p {
+  font-size: 9px;
+  color: #7b8279;
+}
+.app-heading h3 {
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+.app-heading sup {
+  font-size: 10px;
+  color: #999;
+  margin-left: 8px;
+  vertical-align: super;
+  letter-spacing: 0;
+}
+.mock-button {
+  background: #314331;
+  color: #f6f7f4;
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 9px;
+}
+.app-tabs {
+  display: flex;
+  gap: 20px;
+  font-size: 9px;
+  color: #8a8e87;
+  margin-top: 20px;
+  border-bottom: 1px solid #e2e4dd;
+}
+.app-tabs > span {
+  padding-bottom: 10px;
+}
+.app-tabs .active {
+  border-bottom: 2px solid #4b6049;
+  color: #31392e;
+}
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.task-card {
+  border: 1px solid #e3e5de;
+  border-radius: 5px;
+  padding: 14px;
+  background: #fff;
+  position: relative;
+}
+.project-dot {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #dfe6d8;
+  margin-bottom: 20px;
+}
+.dot-1 {
+  background: #e4dfd4;
+}
+.dot-2 {
+  background: #dce2e5;
+}
+.task-status {
+  font-size: 7px;
+  position: absolute;
+  top: 20px;
+  right: 12px;
+  color: #747a6d;
+}
+.task-card h4 {
+  font-weight: 500;
+  font-size: 10px;
+}
+.task-card p {
+  font-size: 8px;
+  color: #8a8d85;
+  line-height: 1.5;
+  margin-top: 5px;
+  max-width: 130px;
+}
+.progress-track {
+  height: 3px;
+  background: #eef0e9;
+  border-radius: 3px;
+  margin-top: 20px;
+}
+.progress-track i {
+  display: block;
+  height: 3px;
+  background: #778b68;
+  border-radius: 3px;
+}
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 7px;
+  color: #8a8d85;
+}
+.tiny-avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 6px;
+}
+.activity {
+  margin-top: 24px;
+  font-size: 10px;
+}
+.activity > div {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.activity p {
+  font-size: 8px;
+}
+.activity small {
+  display: block;
+  font-size: 7px;
+  color: #92978d;
+}
+.activity-line {
+  height: 1px;
+  flex: 1;
+  background: #e3e5de;
+  margin-left: 16px;
+}
+.preview-forma {
+  background: #b4b0a8;
+}
+.forma-window {
+  width: 100%;
+  background: #eeece6;
+  color: #30302d;
+  box-shadow: 0 20px 60px #0002;
+  padding: 16px 20px;
+}
+.forma-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6px;
+}
+.forma-nav > strong {
+  font-size: 18px;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+.forma-nav > span:nth-child(2) {
+  font-size: 5px;
+  color: #77786e;
+}
+.forma-product {
+  height: 210px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.forma-copy {
+  position: relative;
+  z-index: 2;
+  padding-left: 8px;
+}
+.forma-copy > span:first-child {
+  font-size: 6px;
+  color: #77786e;
+}
+.forma-copy h3 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+.forma-copy p {
+  font-size: 6px;
+  color: #77786e;
+  margin-top: 12px;
+}
+.forma-link {
+  font-size: 6px;
+  display: inline-block;
+  margin-top: 12px;
+  border-bottom: 1px solid #77786e;
+  padding-bottom: 3px;
+}
+.lamp {
+  position: absolute;
+  right: 7%;
+  top: 26px;
+  width: 40%;
+  height: 180px;
+}
+.lamp-shade {
+  height: 72px;
+  width: 100%;
+  border-radius: 100% 100% 12% 12%/100% 100% 20% 20%;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    100deg,
+    #737570,
+    #d7d8d0 30%,
+    #c6c7bf 47%,
+    #868880 90%
+  );
+  box-shadow:
+    inset 0 -5px 6px #57595050,
+    6px 12px 12px #3333;
+}
+.lamp-stem {
+  position: absolute;
+  top: 60px;
+  left: 48%;
+  width: 6%;
+  height: 100px;
+  background: linear-gradient(90deg, #7c7e78, #e7e7df, #85877f);
+}
+.lamp-base {
+  position: absolute;
+  bottom: 14px;
+  left: 25%;
+  width: 53%;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(100deg, #92958c, #d1d4ca, #8b8e84);
+  box-shadow: 4px 7px 8px #0002;
+}
+.forma-bottom {
+  border-top: 1px solid #d6d4cb;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6px;
+  color: #73766d;
+}
+.preview-orbit {
+  background: #191f23;
+}
+.orbit-window {
+  width: 100%;
+  background: #0f1215;
+  border: 1px solid #ffffff14;
+  border-radius: 5px;
+  color: #ccd1d3;
+  box-shadow: 0 24px 60px #0005;
+}
+.orbit-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ffffff0c;
+  align-items: center;
+}
+.orbit-nav strong {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.orbit-mark {
+  margin-right: 4px;
+  color: #dce4df;
+}
+.orbit-nav > span {
+  font-size: 7px;
+  color: #9ca5a7;
+}
+.orbit-nav i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: #90a693;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+.orbit-body {
+  padding: 20px;
+}
+.orbit-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  align-items: center;
+}
+.orbit-health {
+  font-size: 6px;
+  color: #9ca5a7;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.orbit-health i,
+.service-row i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #90a693;
+  display: inline-block;
+}
+.orbit-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.orbit-metrics > div {
+  border-left: 1px solid #ffffff14;
+  padding-left: 12px;
+}
+.orbit-metrics > div:first-child {
+  border: 0;
+  padding: 0;
+}
+.orbit-metrics span {
+  display: block;
+  font-size: 7px;
+  color: #838f93;
+}
+.orbit-metrics strong {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.orbit-metrics small {
+  font-size: 11px;
+  color: #838f93;
+  margin-left: 2px;
+}
+.orbit-chart {
+  height: 86px;
+  position: relative;
+  margin-top: 12px;
+}
+.chart-grid {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0,
+    transparent 27px,
+    #ffffff0a 28px
+  );
+}
+.orbit-chart svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.chart-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6px;
+  color: #6e7d82;
+  margin-top: 8px;
+}
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff10;
+  margin-top: 16px;
+  font-size: 6px;
+  color: #9ca5a7;
+}
+.service-row i {
+  margin-right: 4px;
+}
+@media (min-width: 1440px) {
+  .forma-product {
+    height: 260px;
+  }
+  .lamp {
+    top: 44px;
+    height: 190px;
+  }
+  .lamp-shade {
+    height: 86px;
+  }
+  .forma-copy h3 {
+    font-size: 38px;
+  }
+  .orbit-body {
+    padding: 24px;
+  }
+  .orbit-chart {
+    height: 110px;
+  }
+  .orbit-metrics strong {
+    font-size: 28px;
+  }
+}
+@media (max-width: 1100px) {
+  .atlas-window {
+    grid-template-columns: 18% 1fr;
+  }
+  .atlas-sidebar {
+    padding: 16px 12px;
+  }
+  .atlas-main {
+    padding: 16px;
+  }
+  .app-brand {
+    font-size: 24px;
+  }
+  .app-brand > span {
+    font-size: 14px;
+  }
+  .workspace-name {
+    font-size: 7px;
+  }
+  .app-nav {
+    font-size: 8px;
+  }
+  .task-card {
+    padding: 10px;
+  }
+  .task-card h4 {
+    font-size: 8px;
+  }
+  .task-card p {
+    font-size: 7px;
+  }
+  .task-status {
+    font-size: 6px;
+    top: 16px;
+    right: 8px;
+  }
+  .app-heading {
+    margin-top: 16px;
+  }
+  .app-topline {
+    padding-bottom: 12px;
+  }
+  .app-heading h3 {
+    font-size: 24px;
+  }
+  .activity {
+    margin-top: 16px;
+  }
+  .forma-product {
+    height: 180px;
+  }
+  .forma-copy h3 {
+    font-size: 25px;
+  }
+  .lamp {
+    height: 160px;
+    top: 20px;
+  }
+  .lamp-shade {
+    height: 60px;
+  }
+  .lamp-stem {
+    top: 50px;
+    height: 90px;
+  }
+  .orbit-nav {
+    padding: 12px 16px;
+  }
+  .orbit-body {
+    padding: 16px;
+  }
+  .orbit-metrics strong {
+    font-size: 18px;
+  }
+  .orbit-chart {
+    height: 65px;
+  }
+  .orbit-health {
+    font-size: 5px;
+  }
+}
+@media (max-width: 767px) {
+  .preview {
+    padding: 20px;
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+  .preview-atlas {
+    min-height: min-content;
+    aspect-ratio: auto;
+  }
+  .atlas-window {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    transform: translateY(0);
+  }
+  .atlas-main {
+    padding: 16px;
+  }
+  .atlas-sidebar {
+    display: none;
+  }
+  .app-heading h3 {
+    font-size: 24px;
+  }
+  .app-heading p {
+    font-size: 8px;
+  }
+  .app-tabs {
+    margin-top: 12px;
+  }
+  .app-topline {
+    padding-bottom: 12px;
+  }
+  .app-heading {
+    margin-top: 12px;
+  }
+  .kanban {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+  .task-card:not(:first-child) {
+    display: none;
+  }
+  .task-card {
+    padding: 12px;
+  }
+  .task-card h4 {
+    font-size: 10px;
+  }
+  .task-card p {
+    font-size: 8px;
+  }
+  .task-status {
+    font-size: 6px;
+  }
+  .activity {
+    display: none;
+  }
+  .activity > div {
+    margin-top: 8px;
+  }
+  .app-brand > span {
+    font-size: 14px;
+  }
+  .workspace-name {
+    font-size: 7px;
+    margin-top: 24px;
+  }
+  .app-nav {
+    font-size: 8px;
+  }
+  .forma-product {
+    height: 168px;
+  }
+  .forma-copy h3 {
+    font-size: 28px;
+  }
+  .lamp {
+    height: 148px;
+    top: 16px;
+  }
+  .lamp-shade {
+    height: 66px;
+  }
+  .lamp-stem {
+    top: 56px;
+    height: 76px;
+  }
+  .orbit-chart {
+    height: 64px;
+  }
+  .orbit-nav {
+    padding: 16px;
+  }
+  .orbit-body {
+    padding: 16px;
+  }
+  .orbit-metrics strong {
+    font-size: 21px;
+  }
+  .orbit-heading {
+    font-size: 8px;
+  }
+  .orbit-health {
+    font-size: 5px;
+  }
+  .orbit-metrics {
+    margin-top: 16px;
+  }
+  .orbit-nav strong {
+    font-size: 16px;
+  }
+  .orbit-metrics > div {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .preview {
+    padding: 16px;
+  }
+  .preview-atlas {
+    aspect-ratio: auto;
+    min-height: 328px;
+  }
+  .forma-copy h3 {
+    font-size: 24px;
+  }
+  .forma-window {
+    padding: 12px;
+  }
+  .lamp {
+    right: 1%;
+  }
+  .orbit-body {
+    padding: 12px;
+  }
+  .orbit-nav {
+    padding: 12px;
+  }
+  .orbit-metrics strong {
+    font-size: 18px;
+  }
+  .orbit-health {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .atlas-main {
+    padding: 12px;
+  }
+  .app-topline {
+    padding-bottom: 8px;
+  }
+  .app-heading,
+  .app-tabs,
+  .kanban {
+    margin-top: 8px;
+  }
+  .app-heading h3 {
+    line-height: 1.2;
+  }
+  .project-dot {
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    margin-top: 12px;
+  }
+  .task-meta {
+    margin-top: 8px;
+  }
+  .forma-window {
+    padding: 12px;
+  }
+  .orbit-nav,
+  .orbit-body {
+    padding: 12px;
+  }
+  .orbit-metrics {
+    margin-top: 12px;
+  }
+  .orbit-chart {
+    height: 56px;
+  }
+}

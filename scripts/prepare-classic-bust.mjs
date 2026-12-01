@@ -1,0 +1,23 @@
+/* global console */
+import fs from "node:fs";
+import { Buffer } from "node:buffer";
+const base = new URL("../public/models/", import.meta.url);
+const model = JSON.parse(fs.readFileSync(new URL("bust.gltf", base), "utf8"));
+const binary = fs.readFileSync(new URL(model.buffers[0].uri, base));
+delete model.buffers[0].uri;
+model.materials = [{ name: "Classic platinum", normalTexture: model.materials[0].normalTexture, pbrMetallicRoughness: { metallicFactor: 1, roughnessFactor: 0.32 } }];
+model.asset.generator = "Original CC0 geometry and original normal detail";
+const source = Buffer.from(JSON.stringify(model));
+const json = Buffer.alloc(Math.ceil(source.length / 4) * 4, 32);
+source.copy(json);
+const header = Buffer.alloc(20);
+header.writeUInt32LE(0x46546c67, 0);
+header.writeUInt32LE(2, 4);
+header.writeUInt32LE(28 + json.length + binary.length, 8);
+header.writeUInt32LE(json.length, 12);
+header.writeUInt32LE(0x4e4f534a, 16);
+const binHeader = Buffer.alloc(8);
+binHeader.writeUInt32LE(binary.length, 0);
+binHeader.writeUInt32LE(0x004e4942, 4);
+fs.writeFileSync(new URL("bust-classic.glb", base), Buffer.concat([header, json, binHeader, binary]));
+console.log("Classic bust exported without changing its original geometry.");

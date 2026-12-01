@@ -1,0 +1,9 @@
+---
+import PortfolioPage from "../../layouts/PortfolioPage.astro";
+import type { Locale } from "../../content/portfolio";
+export function getStaticPaths() {
+  return [{ params: { locale: "tr" } }, { params: { locale: "en" } }];
+}
+const locale = Astro.params.locale as Locale;
+---
+<PortfolioPage locale={locale} />

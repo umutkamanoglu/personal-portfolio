@@ -1,0 +1,37 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 3001",
+    "build": "astro build",
+    "start": "astro preview --host 127.0.0.1 --port 3001",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "eslint .",
+    "quality:review": "node scripts/review-design-report.mjs",
+    "quality:test": "node --test scripts/review-design-report.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@react-three/fiber": "^9.4.0",
+    "astro": "^7.4.13",
+    "framer-motion": "^14.14.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.183.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.astro/
+out/
+.taste-skill/
+shots/
+*.tsbuildinfo
+.env*
+!.env.example

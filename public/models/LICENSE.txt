@@ -1,0 +1,13 @@
+Marble Bust 01 by Rico Cilliers / Poly Haven
+Source: https://polyhaven.com/a/marble_bust_01
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The geometry is presented with a custom metallic material in this portfolio.
+
+The derivative bust-abstract.glb is generated offline by scripts/prepare-bust.py.
+It welds seams, smooths facial geometry, recomputes normals and removes textures.
+The derivative and baked transparent posters retain the source CC0 license.
+
+The active bust-classic.glb preserves the original geometry and normal-map detail.
+The celestial eye band has been removed; the original face is unobstructed.

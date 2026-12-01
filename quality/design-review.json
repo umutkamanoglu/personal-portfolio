@@ -1,0 +1,223 @@
+{
+  "baselineCommit": "6eae177ae0a4c8438f6b0c187d80c98a1efbebf4",
+  "scope": "User-requested review of 31 findings while preserving the approved cinematic portfolio design. These are project decisions, not modifications or extra waivers to the upstream checker.",
+  "findings": [
+    {
+      "id": 1,
+      "check": "scroll-reveal",
+      "target": "section#about \"Hakkımda. Arayüzden veri katmanına. Bir \"",
+      "status": "fixed",
+      "reason": "Removed the scroll-triggered process-line animation and its observer; all process content is static."
+    },
+    {
+      "id": 2,
+      "check": "no-visual",
+      "target": "section#about \"Hakkımda.\"",
+      "status": "design-exception",
+      "reason": "This is a personal introduction with capability icons, not a product feature screen. An extra photograph or WebGL scene would add unrelated art and download cost."
+    },
+    {
+      "id": 3,
+      "check": "button-styles",
+      "target": "(one screen)",
+      "status": "fixed",
+      "reason": "Selected language is now indicated by an underline, retaining the rounded group without a third button fill."
+    },
+    {
+      "id": 4,
+      "check": "button-styles",
+      "target": "(the page)",
+      "status": "fixed",
+      "reason": "Selected language is now indicated by an underline, retaining the rounded group without a third button fill."
+    },
+    {
+      "id": 5,
+      "check": "section-height",
+      "target": "section#about \"Hakkımda.Arayüzden veri katmanına.Bir we\"",
+      "status": "design-exception",
+      "reason": "The detailed introduction uses its natural content height. A mandatory one/two-viewport height would require clipping copy or adding empty space."
+    },
+    {
+      "id": 6,
+      "check": "section-height",
+      "target": "section#projects \"Seçili projeler.Arayüz, sistem ve aralar\"",
+      "status": "design-exception",
+      "reason": "Project previews and descriptions determine the section height. A mandatory viewport multiple is not a responsive layout requirement."
+    },
+    {
+      "id": 7,
+      "check": "section-height",
+      "target": "footer#contact \"Bir sonraki projeyi konuşalım.Bir ekip, \"",
+      "status": "design-exception",
+      "reason": "Contact follows the preceding content in normal document flow; it need not start on a multiple of viewport height."
+    },
+    {
+      "id": 8,
+      "check": "one-section",
+      "target": "section#about \"Hakkımda.Arayüzden veri katmanına.Bir we\"",
+      "status": "design-exception",
+      "reason": "Adjacent sections can appear together during native smooth scrolling. This portfolio is not a paginated or scroll-snapped presentation."
+    },
+    {
+      "id": 9,
+      "check": "container-edges",
+      "target": "main#main > section.hero > div.wrap.hero-layout \"Umut KamanoğluFullstack geliştiriciFulls\"",
+      "status": "design-exception",
+      "reason": "The in-flow hero-content wrapper groups text and art separately from the utility link. Exact kit child-class structure is not a semantic or containment requirement."
+    },
+    {
+      "id": 10,
+      "check": "container-edges",
+      "target": "footer#contact > div.contact-light",
+      "status": "fixed",
+      "reason": "The decorative light is a CSS pseudo-element, rather than a DOM panel beside the content."
+    },
+    {
+      "id": 11,
+      "check": "container-edges",
+      "target": "footer#contact > div.wrap \"Bir sonraki projeyi konuşalım.Bir ekip, \"",
+      "status": "fixed",
+      "reason": "The decorative light is a CSS pseudo-element, rather than a DOM panel beside the content."
+    },
+    {
+      "id": 12,
+      "check": "container-edges",
+      "target": "div.capabilities > article.capability:nth-of-type(1) > div > h3 \"Arayüz\"",
+      "status": "design-exception",
+      "reason": "Capability text is aligned after its icon inside its own column. Forcing it onto the outer page edge would erase the icon/text hierarchy."
+    },
+    {
+      "id": 13,
+      "check": "container-edges",
+      "target": "div.wrap > div.work-process > ol.process-steps > li:nth-of-type(1) \"AnlamaProblemi, kullanıcıyı ve çözümün s\"",
+      "status": "design-exception",
+      "reason": "The process list is intentionally inset within a bordered panel; it is not a top-level page column."
+    },
+    {
+      "id": 14,
+      "check": "container-edges",
+      "target": "div.wrap > div.work-process > div.process-heading > h3 \"Nasıl çalışıyorum\"",
+      "status": "design-exception",
+      "reason": "The process heading and steps share the panel padding, rather than the outer page gutter."
+    },
+    {
+      "id": 15,
+      "check": "row-lines",
+      "target": "section#about > div.wrap > div.work-process > ol.process-steps \"AnlamaProblemi, kullanıcıyı ve çözümün s\"",
+      "status": "design-exception",
+      "reason": "All three process steps align to the padded panel edges. Requiring the outer page edges would remove the panel padding."
+    },
+    {
+      "id": 16,
+      "check": "split-pair",
+      "target": "main#main > section.hero > div.wrap.hero-layout > div.hero-content \"Umut KamanoğluFullstack geliştiriciFulls\"",
+      "status": "design-exception",
+      "reason": "The hero vertically centers text and sculpture as a composition. Equal top coordinates are not required; collisions and containment are checked independently."
+    },
+    {
+      "id": 17,
+      "check": "split-pair",
+      "target": "section#about > div.wrap > div.about-content \"Bir web ürününü yalnızca ekranda görünen\"",
+      "status": "design-exception",
+      "reason": "About and hero are distinct compositions, with their own responsive columns. Every right column need not share a single global x coordinate."
+    },
+    {
+      "id": 18,
+      "check": "split-pair",
+      "target": "div.wrap > div.project-grid > article.project.project-featured > div.project-info \"AtlasÇalışma alanıProjeleri, görevleri v\"",
+      "status": "design-exception",
+      "reason": "Project metadata uses equal columns for its own content. It need not share the sculpture column width."
+    },
+    {
+      "id": 19,
+      "check": "spill",
+      "target": "div.wrap > div.closing-call > div.contact-content > a.button.button-primary \"E-posta yaz\"",
+      "status": "fixed",
+      "reason": "The decorative light cannot be interpreted as a content panel; the email action stays within the page gutter."
+    },
+    {
+      "id": 20,
+      "check": "scroll-reveal",
+      "target": "section#about > div.wrap > div.work-process \"Nasıl çalışıyorum Her adım, bir sonrakin\"",
+      "status": "fixed",
+      "reason": "Removed the scroll-triggered process-line animation and its observer on phones too."
+    },
+    {
+      "id": 21,
+      "check": "off-grid",
+      "target": "div.skills-strip > div.skill-group:nth-of-type(1) > ul > li:nth-of-type(2) \"Next.js\"",
+      "status": "design-exception",
+      "reason": "Technology tokens form a wrapping text list, not a fixed-column table. Different token widths naturally produce different start positions."
+    },
+    {
+      "id": 22,
+      "check": "fold-action",
+      "target": "div.hero-content > div.hero-text > div.hero-actions > a.button.button-primary",
+      "status": "fixed",
+      "reason": "On phones the text and actions precede the sculpture, keeping the primary action in the first viewport."
+    },
+    {
+      "id": 23,
+      "check": "edge-left",
+      "target": "#projects p \"Arayüz, sistem ve aralarındaki h\"",
+      "status": "design-exception",
+      "reason": "The supporting project line intentionally sits opposite the section heading inside the shared page gutters."
+    },
+    {
+      "id": 24,
+      "check": "edge-left",
+      "target": "#about h3 \"Arayüz\"",
+      "status": "design-exception",
+      "reason": "The capability heading aligns with the body text after its icon, within its local column."
+    },
+    {
+      "id": 25,
+      "check": "edge-left",
+      "target": "#about p \"Bileşen sistemleri, erişilebilir\"",
+      "status": "design-exception",
+      "reason": "The capability body aligns with its heading after the icon, within its local column."
+    },
+    {
+      "id": 26,
+      "check": "edge-left",
+      "target": "#about h3 \"Servisler\"",
+      "status": "design-exception",
+      "reason": "The capability heading aligns with the body text after its icon, within its local column."
+    },
+    {
+      "id": 27,
+      "check": "edge-left",
+      "target": "#about p \"İş mantığını açıkça ifade eden A\"",
+      "status": "design-exception",
+      "reason": "The capability body aligns with its heading after the icon, within its local column."
+    },
+    {
+      "id": 28,
+      "check": "edge-left",
+      "target": "#about h3 \"Veri ve altyapı\"",
+      "status": "design-exception",
+      "reason": "The capability heading aligns with the body text after its icon, within its local column."
+    },
+    {
+      "id": 29,
+      "check": "edge-left",
+      "target": "#about p \"İhtiyaca uygun veri modelleri, s\"",
+      "status": "design-exception",
+      "reason": "The capability body aligns with its heading after the icon, within its local column."
+    },
+    {
+      "id": 30,
+      "check": "edge-left",
+      "target": "#about ul \"GitDockerRedisCI/CD\"",
+      "status": "design-exception",
+      "reason": "The third technology group belongs to a three-column strip; it is not a two-column page split."
+    },
+    {
+      "id": 31,
+      "check": "hero-fold",
+      "target": "section.hero section.hero \"Umut KamanoğluFullstack geliştir\"",
+      "status": "design-exception",
+      "reason": "The phone hero may grow below the fold so the sculpture is not cropped or compressed. Its primary action must still be fully visible before the fold."
+    }
+  ]
+}
