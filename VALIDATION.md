@@ -1,4 +1,38 @@
-GATE: FAIL 23 (round 1 of 3; raw upstream verdict)
+# Current static portfolio verification — 2026-12-01
+
+Verified the active workspace against the new public `umutkamanoglu/personal-portfolio` repository on `main` (initial static restoration commit `2599032`, source tree from pre-CMS commit `a8632c7`). The former local CMS backup was moved outside the active workspace. Frozen-lockfile installation removed the CMS, Supabase, Markdown editor and analytics dependencies.
+
+## Current checks
+
+- `pnpm typecheck`: PASS, 15 Astro files, zero errors/warnings/hints; TypeScript also completed successfully.
+- `pnpm lint`: PASS after explicitly importing Node's `URL` in the classic-bust preparation script. This is an environment declaration correction; the exported model and visual design were not changed.
+- `pnpm quality:test`: PASS, 3/3 report-review regression tests. These tests validate the review script, not the website's browser behavior.
+- `pnpm build`: PASS, static `/`, `/tr/`, `/en/` output. No database configuration required.
+- Built-output HTTP checks: home, both locale documents, classic GLB, desktop/mobile posters and both sample CVs return 200. `/admin/` and `/blog/` return 404.
+- Built JavaScript contains no Supabase, Milkdown, CMS admin or analytics collector references.
+
+## Production browser verification
+
+Used the local Astro production preview and the in-app browser. The initial sandboxed preview could not accept localhost requests; the preview was restarted with local network access before browser checks.
+
+- Hero loader releases the page and the live WebGL scene reaches `data-scene-ready=true`.
+- Desktop at 1440 px, mobile at 390x844 and 320x568: no document horizontal overflow observed. Mobile primary actions are above the fold (bottom approximately 543 px at 390 width and 532 px at 320 width).
+- Category filter selects the commerce project and updates the live count to one; the All filter restores three projects.
+- TR and EN project detail modals show the matching project copy, technology list and explicitly disabled mock destinations.
+- Escape and close-button dismissal work; Escape returns focus to the opening card and restores document scrolling. Opening the dialog sets scroll locking and focuses its close button. This does not certify every screen reader or browser's focus behavior.
+- Mobile Orbit dialog at 320 px is 281 px wide, with no horizontal dialog overflow.
+- Language switches apply the matching document language, title and CV link while preserving the root pathname `/`.
+- Pause/resume updates the global motion class and the button's pressed state.
+- Mobile navigation opens, follows Contact and closes; native smooth scrolling and the floating back-to-top control operate.
+- No application console errors observed. Three.js logs a non-blocking `THREE.Clock` deprecation warning from the R3F dependency path.
+
+## Remaining limitations
+
+The build retains its large-chunk warning: hero scene 776,112 bytes minified / 203,648 bytes gzip; React client 208,816 bytes / 64,484 bytes gzip. These are artifact measurements, not network transfer or Lighthouse scores. No bundle threshold was raised to hide the warning. This verification did not rerun Lighthouse, the broad design-skill gate, JavaScript-disabled mode or the reduced-motion/WebGL-failure matrices. Older findings below are historical and remain separate from the checks above.
+
+---
+
+Historical upstream report: GATE: FAIL 23 (round 1 of 3; raw upstream verdict)
 
 Project detail revision: project cards now open a localized native dialog with mock long descriptions, technology tags and GitHub/live-demo slots. Missing URLs display disabled Coming soon actions. The dialog supports native focus containment, explicit focus restoration, Escape and backdrop dismissal, scroll locking and Framer Motion panel transitions; background motion pauses while open. No tests or build were run, as requested. Earlier measurements below are historical.
 

@@ -1,5 +1,7 @@
 # Personal portfolio
 
+This repository contains the static Astro portfolio before the CMS/admin integration. It runs without Supabase, a database or environment keys. Production output is `out/`; Cloudflare Pages can use `pnpm build` with `out` as its build output directory. Current verification results and remaining warnings are recorded in [VALIDATION.md](VALIDATION.md).
+
 Turkish and English portfolio built with Astro, TypeScript and React Three Fiber. Astro renders the portfolio to static HTML; the browser mounts React only for the sculpture through a small R3F root. Navigation, loading and project previews use a native browser module. The portfolio needs no React DOM hydration.
 
 ## Development

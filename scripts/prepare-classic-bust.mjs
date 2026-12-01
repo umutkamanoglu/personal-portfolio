@@ -1,6 +1,7 @@
 /* global console */
 import fs from "node:fs";
 import { Buffer } from "node:buffer";
+import { URL } from "node:url";
 const base = new URL("../public/models/", import.meta.url);
 const model = JSON.parse(fs.readFileSync(new URL("bust.gltf", base), "utf8"));
 const binary = fs.readFileSync(new URL(model.buffers[0].uri, base));
